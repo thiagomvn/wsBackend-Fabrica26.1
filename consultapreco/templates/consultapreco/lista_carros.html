@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Carros</title>
+</head>
+<body>
+    <h1>Carros Cadastrados</h1>
+    <ul>
+        {% for carro in carros %}
+        <li>
+            <strong>{{ carro.brand }} {{ carro.model }}</strong> - Ano: {{ carro.year_model }} - Preço: R$ {{ carro.price }}
+        </li>
+        {% empty %}
+        <li>Nenhum carro cadastrado ainda.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'form' %}">Adicionar Novo Carro</a>
+</body>
+</html>
